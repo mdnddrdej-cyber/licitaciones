@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licitaciones en Español: contratos del gobierno de EE. UU. cada semana</title>
+<meta name="description" content="Resumen semanal y gratuito, en español, de los contratos del gobierno federal de EE. UU. para pequeñas empresas de limpieza, jardinería, construcción y más.">
+<style>
+  :root {
+    --tinta: #1b2733;
+    --suave: #52616f;
+    --fondo: #f6f3ee;
+    --papel: #ffffff;
+    --acento: #c2410c;
+    --acento-oscuro: #9a3412;
+    --verde: #166534;
+    --linea: #e4ddd2;
+    --radio: 14px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--tinta);
+    font: 18px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  }
+  a { color: var(--acento-oscuro); }
+  .envoltura { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+  header.barra { padding: 18px 0; }
+  header.barra .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .marca { font-weight: 800; letter-spacing: -.3px; font-size: 20px; text-decoration: none; color: var(--tinta); }
+  .marca span { color: var(--acento); }
+  .barra a.boton-chico { font-size: 15px; font-weight: 700; text-decoration: none; color: var(--acento-oscuro); white-space: nowrap; }
+  @media (max-width: 420px) { .marca { font-size: 17px; } .barra a.boton-chico { font-size: 14px; } }
+
+  .portada { padding: 34px 0 56px; }
+  .portada .envoltura { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
+  .etiqueta { display: inline-block; font-size: 14px; font-weight: 700; color: var(--verde);
+    background: #dcfce7; padding: 5px 12px; border-radius: 999px; }
+  h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -1px; margin: 16px 0 18px; }
+  h1 em { font-style: normal; color: var(--acento); }
+  .bajada { font-size: 20px; color: var(--suave); margin: 0 0 22px; max-width: 34em; }
+  .puntos { list-style: none; padding: 0; margin: 0; }
+  .puntos li { padding-left: 30px; position: relative; margin: 8px 0; }
+  .puntos li::before { content: "✓"; position: absolute; left: 0; color: var(--verde); font-weight: 800; }
+
+  .tarjeta-form { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio);
+    padding: 26px; box-shadow: 0 18px 40px rgba(27,39,51,.08); }
+  .tarjeta-form h2 { margin: 0 0 6px; font-size: 24px; }
+  .tarjeta-form p.nota { margin: 0 0 18px; color: var(--suave); font-size: 16px; }
+  label { display: block; font-weight: 700; font-size: 15px; margin: 14px 0 6px; }
+  label small { font-weight: 400; color: var(--suave); }
+  input, select { width: 100%; font: inherit; padding: 12px 14px; border: 1px solid #cfc6b8;
+    border-radius: 10px; background: #fff; color: var(--tinta); }
+  input:focus, select:focus { outline: 3px solid #fed7aa; border-color: var(--acento); }
+  button { margin-top: 20px; width: 100%; font: inherit; font-weight: 800; font-size: 18px; color: #fff;
+    background: var(--acento); border: 0; border-radius: 10px; padding: 14px; cursor: pointer; }
+  button:hover { background: var(--acento-oscuro); }
+  .privacidad { font-size: 14px; color: var(--suave); margin: 12px 0 0; }
+  .gracias { display: none; background: #dcfce7; border: 1px solid #86efac; color: var(--verde);
+    border-radius: 10px; padding: 14px; margin-top: 16px; font-size: 16px; }
+
+  section.bloque { padding: 56px 0; border-top: 1px solid var(--linea); }
+  section.bloque h2 { font-size: 32px; letter-spacing: -.5px; margin: 0 0 10px; }
+  section.bloque p.intro { color: var(--suave); margin: 0 0 28px; max-width: 40em; }
+
+  .ejemplos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .aviso { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); padding: 22px; }
+  .aviso .rubro { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--acento-oscuro); }
+  .aviso h3 { font-size: 19px; margin: 6px 0 12px; line-height: 1.3; }
+  .aviso dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 16px; }
+  .aviso dt { color: var(--suave); }
+  .aviso dd { margin: 0; font-weight: 600; }
+  .pie-ejemplo { font-size: 14px; color: var(--suave); margin-top: 14px; }
+
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: paso; }
+  .paso { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); padding: 22px; }
+  .paso::before { counter-increment: paso; content: counter(paso); display: inline-grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 800; margin-bottom: 10px; }
+  .paso h3 { margin: 0 0 6px; font-size: 19px; }
+  .paso p { margin: 0; color: var(--suave); font-size: 16px; }
+
+  .preguntas details { background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 16px 20px; margin: 10px 0; }
+  .preguntas summary { font-weight: 700; cursor: pointer; }
+  .preguntas details p { margin: 10px 0 0; color: var(--suave); }
+
+  footer { padding: 34px 0 48px; border-top: 1px solid var(--linea); font-size: 15px; color: var(--suave); }
+  footer p { margin: 6px 0; }
+
+  @media (max-width: 820px) {
+    .portada .envoltura, .ejemplos, .pasos { grid-template-columns: 1fr; }
+    .portada { padding-top: 12px; }
+    .portada .envoltura { gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="envoltura">
+    <a class="marca" href="#">Licitaciones <span>en Español</span></a>
+    <a class="boton-chico" href="#inscripcion">Recibir el resumen</a>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="envoltura">
+      <div>
+        <span class="etiqueta">Gratis mientras lo probamos</span>
+        <h1>Los contratos del gobierno de EE. UU., <em>en español</em> y cada semana.</h1>
+        <p class="bajada">El gobierno federal publica cada semana trabajos de limpieza, jardinería, construcción y más. Muchos están reservados para pequeñas empresas. Te los resumimos en español para que no se te pase ninguno.</p>
+        <ul class="puntos">
+          <li>Qué piden, quién compra y dónde es el trabajo</li>
+          <li>Fecha límite clara, con aviso si vence pronto</li>
+          <li>Quién puede ofertar: abierta a todos o solo pequeñas empresas</li>
+          <li>Enlace directo al aviso oficial</li>
+        </ul>
+      </div>
+
+      <div class="tarjeta-form" id="inscripcion">
+        <h2>Recibe el resumen</h2>
+        <p class="nota">Llega cada lunes a tu correo. Te puedes dar de baja cuando quieras.</p>
+        <form id="formulario" novalidate>
+          <label for="correo">Tu correo</label>
+          <input id="correo" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required>
+
+          <label for="nombre">Tu nombre <small>(opcional)</small></label>
+          <input id="nombre" name="nombre" type="text" autocomplete="given-name">
+
+          <label for="rubro">¿A qué se dedica tu empresa?</label>
+          <select id="rubro" name="rubro" required>
+            <option value="">Elige una opción</option>
+            <option>Limpieza de edificios</option>
+            <option>Jardinería y paisajismo</option>
+            <option>Construcción y remodelación</option>
+            <option>Pintura</option>
+            <option>Plomería, electricidad o aire acondicionado</option>
+            <option>Comida y catering</option>
+            <option>Seguridad</option>
+            <option>Otro</option>
+          </select>
+
+          <label for="estado">¿En qué estado trabajas? <small>(opcional)</small></label>
+          <input id="estado" name="estado" type="text" placeholder="Por ejemplo: Texas">
+
+          <button type="submit">Quiero recibirlo</button>
+          <p class="privacidad">Solo usamos tu correo para enviarte el resumen. No lo compartimos con nadie.</p>
+          <div class="gracias" id="gracias" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque" id="ejemplo">
+    <div class="envoltura">
+      <h2>Así se ve el resumen</h2>
+      <p class="intro">Dos avisos reales del resumen del 18 de diciembre de 2026. Los títulos quedan en inglés, como los publica el gobierno; todo lo demás va en español.</p>
+      <div class="ejemplos">
+        <article class="aviso">
+          <div class="rubro">Limpieza de edificios</div>
+          <h3>Janitorial Services for TSA at Pensacola International Airport</h3>
+          <dl>
+            <dt>Qué es</dt><dd>Pedido de ofertas</dd>
+            <dt>Quién compra</dt><dd>Department of Homeland Security</dd>
+            <dt>Dónde</dt><dd>Pensacola, FL</dd>
+            <dt>Fecha límite</dt><dd>21 de diciembre de 2026</dd>
+            <dt>Quién puede ofertar</dt><dd>Solo pequeñas empresas</dd>
+          </dl>
+        </article>
+        <article class="aviso">
+          <div class="rubro">Limpieza de edificios</div>
+          <h3>Janitorial Services, Recruiting Centers, 5 Locations in Northern MA</h3>
+          <dl>
+            <dt>Qué es</dt><dd>Pedido de ofertas</dd>
+            <dt>Quién compra</dt><dd>Department of Defense</dd>
+            <dt>Dónde</dt><dd>Norte de Massachusetts</dd>
+            <dt>Fecha límite</dt><dd>29 de diciembre de 2026</dd>
+            <dt>Quién puede ofertar</dt><dd>Solo pequeñas empresas</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="pie-ejemplo">Esa semana hubo 44 avisos abiertos solo en limpieza y jardinería.</p>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="envoltura">
+      <h2>Cómo funciona</h2>
+      <p class="intro">Revisamos los avisos oficiales del gobierno federal y te mandamos solo los que siguen abiertos.</p>
+      <div class="pasos">
+        <div class="paso"><h3>Te inscribes</h3><p>Nos dices tu correo y a qué se dedica tu empresa.</p></div>
+        <div class="paso"><h3>Recibes el resumen</h3><p>Cada lunes, los avisos nuevos de tu rubro, explicados en español.</p></div>
+        <div class="paso"><h3>Decides si ofertas</h3><p>Si un trabajo te interesa, entras al aviso oficial y presentas tu oferta.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque preguntas">
+    <div class="envoltura">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Cuánto cuesta?</summary>
+        <p>Nada. Es gratis mientras lo probamos. Si algún día cobramos, te avisaremos antes y podrás darte de baja.</p>
+      </details>
+      <details>
+        <summary>¿Qué necesito para ofertar en un contrato federal?</summary>
+        <p>Registrar tu empresa en SAM.gov, el sistema oficial del gobierno. El registro es gratis: nadie debería cobrarte por hacerlo.</p>
+      </details>
+      <details>
+        <summary>¿De dónde salen los avisos?</summary>
+        <p>De SAM.gov, la página oficial donde el gobierno federal publica sus compras. Cada aviso del resumen incluye el enlace al original para que confirmes los detalles.</p>
+      </details>
+      <details>
+        <summary>¿Ustedes son parte del gobierno?</summary>
+        <p>No. Licitaciones en Español es un proyecto independiente. No tenemos relación con SAM.gov ni con ninguna agencia, y no ayudamos a ganar contratos: solo te avisamos de los que existen.</p>
+      </details>
+      <details>
+        <summary>¿Cómo me doy de baja?</summary>
+        <p>Cada correo trae un enlace para darte de baja con un clic.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <p><strong>Licitaciones en Español</strong>: proyecto independiente, sin relación con el gobierno de EE. UU. ni con SAM.gov.</p>
+    <p>Contacto: <a href="mailto:licitacionesenespanol@gmail.com">licitacionesenespanol@gmail.com</a></p>
+  </div>
+</footer>
+
+<script>
+  // Cuando la cuenta de MailerLite exista, se reemplaza este envío por su formulario.
+  const formulario = document.getElementById('formulario');
+  const gracias = document.getElementById('gracias');
+  formulario.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const correo = formulario.email.value.trim();
+    const rubro = formulario.rubro.value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { formulario.email.focus(); formulario.email.setCustomValidity('Escribe un correo válido'); formulario.email.reportValidity(); return; }
+    formulario.email.setCustomValidity('');
+    if (!rubro) { formulario.rubro.focus(); return; }
+    const cuerpo = `Quiero recibir el resumen.%0A%0ACorreo: ${encodeURIComponent(correo)}%0ANombre: ${encodeURIComponent(formulario.nombre.value)}%0ARubro: ${encodeURIComponent(rubro)}%0AEstado: ${encodeURIComponent(formulario.estado.value)}`;
+    window.location.href = `mailto:licitacionesenespanol@gmail.com?subject=Inscripción al resumen&body=${cuerpo}`;
+    gracias.textContent = '¡Gracias! Se abrió tu correo con la inscripción lista: solo envíalo.';
+    gracias.style.display = 'block';
+  });
+  formulario.email.addEventListener('input', () => formulario.email.setCustomValidity(''));
+</script>
+</body>
+</html>
