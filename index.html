@@ -57,8 +57,18 @@
     background: var(--acento); border: 0; border-radius: 10px; padding: 14px; cursor: pointer; }
   button:hover { background: var(--acento-oscuro); }
   .privacidad { font-size: 14px; color: var(--suave); margin: 12px 0 0; }
-  .gracias { display: none; background: #dcfce7; border: 1px solid #86efac; color: var(--verde);
-    border-radius: 10px; padding: 14px; margin-top: 16px; font-size: 16px; }
+  .gracias { background: #dcfce7; border: 1px solid #86efac; color: var(--verde);
+    border-radius: 10px; padding: 18px; font-size: 16px; }
+  .gracias h3 { margin: 0 0 6px; font-size: 20px; }
+  .gracias p { margin: 0; }
+  .ml-form-fieldRow { margin: 0; }
+  .ml-form-recaptcha { margin-top: 18px; min-height: 78px; }
+  .ml-error input, .ml-error select { border-color: #dc2626 !important; }
+  .ml-error label:first-child { color: #dc2626; }
+  .ml-error.ml-form-recaptcha iframe { border: 1px solid #dc2626; border-radius: 4px; }
+  button.loading { opacity: .7; cursor: wait; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  @media (max-width: 380px) { .g-recaptcha { transform: scale(.85); transform-origin: 0 0; } }
 
   section.bloque { padding: 56px 0; border-top: 1px solid var(--linea); }
   section.bloque h2 { font-size: 32px; letter-spacing: -.5px; margin: 0 0 10px; }
@@ -121,33 +131,68 @@
       <div class="tarjeta-form" id="inscripcion">
         <h2>Recibe el resumen</h2>
         <p class="nota">Llega cada lunes a tu correo. Te puedes dar de baja cuando quieras.</p>
-        <form id="formulario" novalidate>
-          <label for="correo">Tu correo</label>
-          <input id="correo" name="email" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required>
+        <div id="mlb2-50107298" class="ml-form-embedContainer ml-subscribe-form ml-subscribe-form-50107298">
+          <div class="ml-form-embedBody row-form">
+            <form class="ml-block-form" action="https://assets.mailerlite.com/jsonp/2875716/forms/207181755507017039/subscribe" data-code="" method="post" target="_blank">
+              <div class="ml-form-formContent">
+                <div class="ml-form-fieldRow">
+                  <div class="ml-field-group ml-field-email ml-validate-email ml-validate-required">
+                    <label for="correo">Tu correo</label>
+                    <input id="correo" aria-required="true" type="email" class="form-control" name="fields[email]" placeholder="nombre@ejemplo.com" autocomplete="email">
+                  </div>
+                </div>
+                <div class="ml-form-fieldRow">
+                  <div class="ml-field-group ml-field-name">
+                    <label for="nombre">Tu nombre <small>(opcional)</small></label>
+                    <input id="nombre" type="text" class="form-control" name="fields[name]" autocomplete="given-name">
+                  </div>
+                </div>
+                <div class="ml-form-fieldRow">
+                  <div class="ml-field-group ml-field-rubro ml-validate-required">
+                    <label for="rubro">¿A qué se dedica tu empresa?</label>
+                    <select id="rubro" class="custom-select" name="fields[rubro]" aria-required="true">
+                      <option value="">Elige una opción</option>
+                      <option>Limpieza de edificios</option>
+                      <option>Jardinería y paisajismo</option>
+                      <option>Construcción y remodelación</option>
+                      <option>Pintura</option>
+                      <option>Plomería, electricidad o aire acondicionado</option>
+                      <option>Comida y catering</option>
+                      <option>Seguridad</option>
+                      <option>Otro</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ml-form-fieldRow ml-last-item">
+                  <div class="ml-field-group ml-field-state ml-validate-required">
+                    <label for="estado">¿En qué estado trabajas?</label>
+                    <input id="estado" aria-required="true" type="text" class="form-control" name="fields[state]" placeholder="Por ejemplo: Texas" autocomplete="address-level1">
+                  </div>
+                </div>
+              </div>
 
-          <label for="nombre">Tu nombre <small>(opcional)</small></label>
-          <input id="nombre" name="nombre" type="text" autocomplete="given-name">
+              <div class="ml-form-recaptcha ml-validate-required">
+                <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD" data-hl="es"></div>
+              </div>
 
-          <label for="rubro">¿A qué se dedica tu empresa?</label>
-          <select id="rubro" name="rubro" required>
-            <option value="">Elige una opción</option>
-            <option>Limpieza de edificios</option>
-            <option>Jardinería y paisajismo</option>
-            <option>Construcción y remodelación</option>
-            <option>Pintura</option>
-            <option>Plomería, electricidad o aire acondicionado</option>
-            <option>Comida y catering</option>
-            <option>Seguridad</option>
-            <option>Otro</option>
-          </select>
-
-          <label for="estado">¿En qué estado trabajas? <small>(opcional)</small></label>
-          <input id="estado" name="estado" type="text" placeholder="Por ejemplo: Texas">
-
-          <button type="submit">Quiero recibirlo</button>
-          <p class="privacidad">Solo usamos tu correo para enviarte el resumen. No lo compartimos con nadie.</p>
-          <div class="gracias" id="gracias" role="status"></div>
-        </form>
+              <input type="hidden" name="ml-submit" value="1">
+              <div class="ml-form-embedSubmit">
+                <button type="submit" class="primary">Quiero recibirlo</button>
+                <button disabled="disabled" style="display: none;" type="button" class="loading">
+                  Enviando…<span class="sr-only">Cargando</span>
+                </button>
+              </div>
+              <input type="hidden" name="anticsrf" value="true">
+            </form>
+            <p class="privacidad">Solo usamos tu correo para enviarte el resumen. No lo compartimos con nadie. Los correos se envían con MailerLite, y este formulario usa reCAPTCHA de Google contra registros automáticos.</p>
+          </div>
+          <div class="ml-form-successBody row-success" style="display: none">
+            <div class="gracias" role="status">
+              <h3>¡Casi listo!</h3>
+              <p>Te mandamos un correo para confirmar tu inscripción. Ábrelo y toca el botón de confirmar. Si no lo ves, revisa la carpeta de spam o promociones.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -230,23 +275,15 @@
   </div>
 </footer>
 
+<script src="https://www.google.com/recaptcha/api.js?hl=es" async defer></script>
 <script>
-  // Cuando la cuenta de MailerLite exista, se reemplaza este envío por su formulario.
-  const formulario = document.getElementById('formulario');
-  const gracias = document.getElementById('gracias');
-  formulario.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const correo = formulario.email.value.trim();
-    const rubro = formulario.rubro.value;
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { formulario.email.focus(); formulario.email.setCustomValidity('Escribe un correo válido'); formulario.email.reportValidity(); return; }
-    formulario.email.setCustomValidity('');
-    if (!rubro) { formulario.rubro.focus(); return; }
-    const cuerpo = `Quiero recibir el resumen.%0A%0ACorreo: ${encodeURIComponent(correo)}%0ANombre: ${encodeURIComponent(formulario.nombre.value)}%0ARubro: ${encodeURIComponent(rubro)}%0AEstado: ${encodeURIComponent(formulario.estado.value)}`;
-    window.location.href = `mailto:licitacionesenespanol@gmail.com?subject=Inscripción al resumen&body=${cuerpo}`;
-    gracias.textContent = '¡Gracias! Se abrió tu correo con la inscripción lista: solo envíalo.';
-    gracias.style.display = 'block';
-  });
-  formulario.email.addEventListener('input', () => formulario.email.setCustomValidity(''));
+  function ml_webform_success_50107298() {
+    var $ = window.ml_jQuery || window.jQuery;
+    $('.ml-subscribe-form-50107298 .row-success').show();
+    $('.ml-subscribe-form-50107298 .row-form').hide();
+  }
 </script>
+<script src="https://groot.mailerlite.com/js/w/webforms.min.js?v6332a7a4d14b62ac7a934a2e54b967a2"></script>
+<script>fetch("https://assets.mailerlite.com/jsonp/2875716/forms/207181755507017039/takel");</script>
 </body>
 </html>
